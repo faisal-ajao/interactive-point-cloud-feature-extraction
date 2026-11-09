@@ -1,5 +1,5 @@
 # Input Data
-input_path: ".../data/point_cloud.ply"
+input_path: "data/point_cloud.ply"
 
 # Preprocessing
 merge_tolerance: 0.001
@@ -14,4 +14,4 @@ segmentation_feature: "verticality"
 point_size: 3
 
 # Output
-output_path: ".../outputs/segmented_point_cloud.ply"
+output_path: "outputs/segmented_point_cloud.ply"
