@@ -138,7 +138,7 @@ All processing parameters are stored in **config.yaml**.
 Example:
 
 ```yaml
-input_path: ".../data/point_cloud.ply"
+input_path: "data/point_cloud.ply"
 
 merge_tolerance: 0.001
 
@@ -148,7 +148,7 @@ segmentation_feature: "verticality"
 
 point_size: 3
 
-output_path: ".../outputs/segmented_point_cloud.ply"
+output_path: "outputs/segmented_point_cloud.ply"
 ```
 
 | Parameter | Description |
@@ -244,7 +244,7 @@ The segmented point cloud is saved to the location specified by `output_path`.
 Example:
 
 ```text
-.../outputs/segmented_point_cloud.ply
+outputs/segmented_point_cloud.ply
 ```
 
 ---
