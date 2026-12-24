@@ -86,7 +86,7 @@ def extract_features(eigenvalues, eigenvectors):
 
     # The eigenvector associated with the smallest eigenvalue
     # represents the estimated surface normal
-    _, _, normal = eigenvectors
+    normal = eigenvectors[:, 2]
 
     # Measure how strongly the surface normal deviates from the vertical axis
     verticality = 1 - abs(normal[2])
