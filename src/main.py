@@ -61,12 +61,7 @@ def compute_pca(points):
     cov_matrix = np.cov(centered_data, rowvar=False)
     eigenvalues, eigenvectors = np.linalg.eigh(cov_matrix)
 
-    # Sort eigenvalues and eigenvectors from largest to smallest
-    sorted_index = np.argsort(eigenvalues)[::-1]
-    sorted_eigenvalues = eigenvalues[sorted_index]
-    sorted_eigenvectors = eigenvectors[:, sorted_index]
-
-    return sorted_eigenvalues, sorted_eigenvectors
+    return eigenvalues, eigenvectors
 
 # ======================================================
 # Extract Geometric Features from PCA
@@ -77,7 +72,7 @@ def extract_features(eigenvalues, eigenvectors):
 
     # Handle degenerate neighbourhoods with no meaningful variance
     if eigenvalues[0] <= 0:
-        return np.nan, np.nan, 0.0, np.nan, np.nan, np.nan, np.nan
+        return np.nan, np.nan, 0.0, np.nan
 
     # Calculate local geometric descriptors from the eigenvalues
     planarity = (eigenvalues[1] - eigenvalues[2]) / eigenvalues[0]
@@ -86,7 +81,7 @@ def extract_features(eigenvalues, eigenvectors):
 
     # The eigenvector associated with the smallest eigenvalue
     # represents the estimated surface normal
-    normal = eigenvectors[:, 2]
+    normal = eigenvectors[:, 0]
 
     # Measure how strongly the surface normal deviates from the vertical axis
     verticality = 1 - abs(normal[2])
