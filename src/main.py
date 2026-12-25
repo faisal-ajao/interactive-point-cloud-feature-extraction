@@ -60,8 +60,14 @@ def compute_pca(points):
     centered_data = points - mean
     cov_matrix = np.cov(centered_data, rowvar=False)
     eigenvalues, eigenvectors = np.linalg.eigh(cov_matrix)
+    
+    # Sort eigenvalues and eigenvectors from largest to smallest
+    sorted_index = np.argsort(eigenvalues)[::-1]
+    sorted_eigenvalues = eigenvalues[sorted_index]
+    sorted_eigenvectors = eigenvectors[:, sorted_index]
 
-    return eigenvalues, eigenvectors
+    return sorted_eigenvalues, sorted_eigenvectors
+
 
 # ======================================================
 # Extract Geometric Features from PCA
@@ -81,7 +87,7 @@ def extract_features(eigenvalues, eigenvectors):
 
     # The eigenvector associated with the smallest eigenvalue
     # represents the estimated surface normal
-    normal = eigenvectors[:, 0]
+    normal = eigenvectors[:, 2]
 
     # Measure how strongly the surface normal deviates from the vertical axis
     verticality = 1 - abs(normal[2])
